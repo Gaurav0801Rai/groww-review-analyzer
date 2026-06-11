@@ -9,7 +9,7 @@ It generates structured, week-specific reports that are appended to a running Go
 ## 📺 Walkthrough & Demo
 
 Below is the walkthrough video of the dashboard showing human-friendly weeks, card expansions, star ratings, and interactive Gmail teaser draft generation:
-
+https://github.com/Gaurav0801Rai/groww-review-analyzer/blob/main/dashboard_interactive_demo.mp4
 <video src="dashboard_interactive_demo.mp4" width="100%" controls autoplay loop muted></video>
 
 ---
