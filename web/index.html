@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Pulse Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <!-- Groww Logo Circle -->
+                <img src="logo.png" alt="Groww Logo" class="logo-img">
+                <h1 class="logo-text">Groww Review Analyzer</h1>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <h2 class="section-title">Review History</h2>
+                <ul id="run-history-list" class="run-list">
+                    <!-- Loaded dynamically via app.js -->
+                    <li class="loading-placeholder">Loading reviews...</li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>Groww Feedback Analyzer</p>
+                <span class="version-tag">v1.0.0</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navigation / Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h2 id="current-week-title" class="header-title">Select a Week</h2>
+                    <div id="status-badge" class="badge">No Review Selected</div>
+                </div>
+                <div class="header-right">
+                    <button id="btn-trigger-run-modal" class="btn btn-primary">
+                        <i data-lucide="play" class="btn-icon"></i>
+                        Trigger New Run
+                    </button>
+                    <div class="header-icons">
+                        <button class="icon-btn" title="About"><i data-lucide="info"></i></button>
+                        <button class="icon-btn" title="Notifications"><i data-lucide="bell"></i></button>
+                        <button class="icon-btn" id="btn-settings" title="Settings"><i data-lucide="settings"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <section class="dashboard-body">
+                <!-- Loading & Error States -->
+                <div id="main-loader" class="state-container hidden">
+                    <div class="spinner"></div>
+                    <p>Loading details...</p>
+                </div>
+                
+                <div id="empty-state" class="state-container">
+                    <i data-lucide="bar-chart-2" class="state-icon"></i>
+                    <h3>Welcome to Review Pulse</h3>
+                    <p>Select a week from the history sidebar on the left, or trigger a new analysis execution.</p>
+                </div>
+
+                <div id="failed-state" class="state-container hidden">
+                    <i data-lucide="alert-circle" class="state-icon error-icon"></i>
+                    <h3>Run Execution Failed</h3>
+                    <p id="error-message-text">An unknown error occurred during this pipeline run.</p>
+                </div>
+
+                <!-- Theme Cards Container (Vertical Stack) -->
+                <div id="theme-cards-stack" class="theme-stack hidden">
+                    <!-- Cards will be populated dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Trigger Run Modal Dialog -->
+    <div id="trigger-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Trigger Review Pulse Analysis</h3>
+                <button id="btn-close-modal" class="close-btn">&times;</button>
+            </div>
+            <form id="trigger-run-form" class="modal-form">
+                <div class="form-group">
+                    <label for="input-product">Product Slug</label>
+                    <input type="text" id="input-product" value="groww" readonly class="form-input readonly">
+                </div>
+                <div class="form-group">
+                    <label for="input-week">ISO 8601 Week (Optional)</label>
+                    <input type="text" id="input-week" placeholder="e.g., 2026-W23" class="form-input">
+                    <small class="form-help">Leave empty to analyze the previous complete week automatically.</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="btn-cancel-trigger" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="btn-submit-trigger" class="btn btn-primary">
+                        <i data-lucide="play" class="btn-icon"></i> Run Pipeline
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-notification" class="toast hidden">
+        <span id="toast-text">Notification message</span>
+    </div>
+
+    <!-- Javascript Client Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
